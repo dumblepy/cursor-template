@@ -1,6 +1,6 @@
 #!/bin/sh
 # opencode (V2) 用のエージェント定義 director.md / worker.md を作成する
-#   director: 対話・計画・指示作成・チェック (primary)
+#   director: 対話・計画・指示作成・チェック (primary)。model を書かず、opencode で選択中のモデルを使う
 #   worker  : 実タスクの実行 (subagent)
 set -eu
 
@@ -13,12 +13,10 @@ usage() {
   --help    このヘルプを表示する
 
 環境変数:
-  DIRECTOR_MODEL  既定: opencode-go/deepseek-v4.1-flash
-  WORKER_MODEL    既定: opencode-go/hy4-flash
+  WORKER_MODEL  既定: opencode-go/hy4-flash
 EOF
 }
 
-DIRECTOR_MODEL="${DIRECTOR_MODEL:-opencode-go/deepseek-v4.1-flash}"
 WORKER_MODEL="${WORKER_MODEL:-opencode-go/hy4-flash}"
 AGENTS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents"
 FORCE=false
@@ -50,7 +48,6 @@ write_agent director.md <<EOF
 ---
 description: 対話・計画・指示作成・チェックを担当する司令塔
 mode: primary
-model: $DIRECTOR_MODEL
 permissions:
   - action: edit
     resource: "*"
