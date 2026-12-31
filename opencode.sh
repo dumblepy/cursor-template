@@ -13,12 +13,12 @@ usage() {
   --help    このヘルプを表示する
 
 環境変数:
-  DIRECTOR_MODEL  既定: opencode/deepseek-v4.1-flash
+  DIRECTOR_MODEL  既定: opencode-go/deepseek-v4.1-flash
   WORKER_MODEL    既定: opencode-go/hy4-flash
 EOF
 }
 
-DIRECTOR_MODEL="${DIRECTOR_MODEL:-opencode/deepseek-v4.1-flash}"
+DIRECTOR_MODEL="${DIRECTOR_MODEL:-opencode-go/deepseek-v4.1-flash}"
 WORKER_MODEL="${WORKER_MODEL:-opencode-go/hy4-flash}"
 AGENTS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents"
 FORCE=false
