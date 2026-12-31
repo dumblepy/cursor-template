@@ -6,9 +6,9 @@ set -eu
 
 usage() {
   cat <<'EOF'
-使い方: opencode.sh [--global] [--force]
+使い方: opencode.sh [--local] [--force]
 
-  --global  ~/.config/opencode/agents に作成する (既定: ./.opencode/agents)
+  --local   ./.opencode/agents に作成する (既定: ~/.config/opencode/agents)
   --force   既存の director.md / worker.md を上書きする
   --help    このヘルプを表示する
 
@@ -20,12 +20,12 @@ EOF
 
 DIRECTOR_MODEL="${DIRECTOR_MODEL:-opencode/deepseek-v4.1-flash}"
 WORKER_MODEL="${WORKER_MODEL:-opencode/hy4-flash-free}"
-AGENTS_DIR="$(pwd)/.opencode/agents"
+AGENTS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents"
 FORCE=false
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --global) AGENTS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents" ;;
+    --local) AGENTS_DIR="$(pwd)/.opencode/agents" ;;
     --force) FORCE=true ;;
     --help|-h) usage; exit 0 ;;
     *) echo "不明なオプションです: $1" >&2; usage >&2; exit 1 ;;

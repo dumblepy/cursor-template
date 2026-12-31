@@ -16,13 +16,13 @@ curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
 ### director / worker エージェントを作成
-対話・計画・チェックを行う `director` (DeepSeek V4.1 Flash) と、実タスクを行う `worker` (Hy4.1 flash) を `.opencode/agents/` に作成します。
+対話・計画・チェックを行う `director` (DeepSeek V4.1 Flash) と、実タスクを行う `worker` (Hy4.1 flash) を `~/.config/opencode/agents/` に作成します(全プロジェクト共通)。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dumblepy/cursor-template/refs/heads/main/opencode.sh | sh
 ```
 
-全プロジェクト共通にする場合は `sh -s -- --global`、既存ファイルを上書きする場合は `sh -s -- --force` をパイプ先に指定します。モデルは環境変数 `DIRECTOR_MODEL` / `WORKER_MODEL` で変更できます。
+現在のプロジェクトの `./.opencode/agents/` に作成する場合は `sh -s -- --local`、既存ファイルを上書きする場合は `sh -s -- --force` をパイプ先に指定します。モデルは環境変数 `DIRECTOR_MODEL` / `WORKER_MODEL` で変更できます。
 
 ## 自律ループ
 
