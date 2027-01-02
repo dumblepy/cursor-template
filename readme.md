@@ -18,11 +18,18 @@ curl -fsSL https://opencode.ai/v2/install | bash
 ### director / worker エージェントを作成
 対話・計画・チェックを行う `director` (opencode で選択中のモデル) と、実タスクを行う `worker` (Hy4.1 flash) を `~/.config/opencode/agents/` に作成します(全プロジェクト共通)。
 
+無料モデル版の `director-free` と `worker-free` も同時に作成します。使いたい方の director をエージェント一覧で選択します。
+
+| 選択するエージェント | 委任先 | 委任先のモデル | モデルを変更する環境変数 |
+| --- | --- | --- | --- |
+| `director` | `worker` | `opencode-go/hy4-flash` (Hy4.1 flash) | `WORKER_MODEL` |
+| `director-free` | `worker-free` | `opencode/hy4-flash-free` (Hy4.1 flash Free、期間限定) | `WORKER_FREE_MODEL` |
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dumblepy/cursor-template/refs/heads/main/opencode.sh | sh
 ```
 
-現在のプロジェクトの `./.opencode/agents/` に作成する場合は `sh -s -- --local`、既存ファイルを上書きする場合は `sh -s -- --force` をパイプ先に指定します。`director` のモデルは opencode の `/models` で選択します。`worker` のモデルは環境変数 `WORKER_MODEL` で変更できます。
+現在のプロジェクトの `./.opencode/agents/` に作成する場合は `sh -s -- --local`、既存ファイルを上書きする場合は `sh -s -- --force` をパイプ先に指定します。`director` と `director-free` のモデルは、どちらも opencode の `/models` で選択します。
 
 ## 自律ループ
 
